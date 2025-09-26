@@ -1,0 +1,38 @@
+<?php
+/**
+ * Copyright © Freddy Ahumada 2025 All rights reserved.
+ * See COPYING.txt for license details.
+ */
+declare(strict_types=1);
+
+namespace Freddev\Blog\Controller\Adminhtml\Blogpost;
+
+class NewAction extends \Freddev\Blog\Controller\Adminhtml\Blogpost
+{
+
+    /**
+     * @param \Magento\Backend\App\Action\Context $context
+     * @param \Magento\Framework\Registry $coreRegistry
+     * @param \Magento\Backend\Model\View\Result\ForwardFactory $resultForwardFactory
+     */
+    public function __construct(
+        \Magento\Backend\App\Action\Context $context,
+        \Magento\Framework\Registry $coreRegistry,
+        protected \Magento\Backend\Model\View\Result\ForwardFactory $resultForwardFactory
+    ) {
+        parent::__construct($context, $coreRegistry);
+    }
+
+    /**
+     * New action
+     *
+     * @return \Magento\Framework\Controller\ResultInterface
+     */
+    public function execute(): \Magento\Framework\Controller\ResultInterface
+    {
+        /** @var \Magento\Framework\Controller\Result\Forward $resultForward */
+        $resultForward = $this->resultForwardFactory->create();
+        return $resultForward->forward('edit');
+    }
+}
+

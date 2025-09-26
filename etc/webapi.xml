@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+	<route url="/V1/freddev-blog/blog_post" method="POST">
+		<service class="Freddev\Blog\Api\BlogPostRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="Freddev_Blog::blog_post_save"/>
+		</resources>
+	</route>
+	<route url="/V1/freddev-blog/blog_post/search" method="GET">
+		<service class="Freddev\Blog\Api\BlogPostRepositoryInterface" method="getList"/>
+		<resources>
+			<resource ref="Freddev_Blog::blog_post_view"/>
+		</resources>
+	</route>
+	<route url="/V1/freddev-blog/blog_post/:entityId" method="GET">
+		<service class="Freddev\Blog\Api\BlogPostRepositoryInterface" method="get"/>
+		<resources>
+			<resource ref="Freddev_Blog::blog_post_view"/>
+		</resources>
+	</route>
+	<route url="/V1/freddev-blog/blog_post/:entityId" method="PUT">
+		<service class="Freddev\Blog\Api\BlogPostRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="Freddev_Blog::blog_post_update"/>
+		</resources>
+	</route>
+	<route url="/V1/freddev-blog/blog_post/:entityId" method="DELETE">
+		<service class="Freddev\Blog\Api\BlogPostRepositoryInterface" method="deleteById"/>
+		<resources>
+			<resource ref="Freddev_Blog::blog_post_delete"/>
+		</resources>
+	</route>
+</routes>

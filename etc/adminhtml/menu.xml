@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add id="Freddev::top_level" 
+			title="Freddev" 
+			module="Freddev_Blog" 
+			sortOrder="10" 
+			resource="Magento_Backend::content"/>
+		<add id="Freddev::blog_group" 
+			title="Blog" 
+			module="Freddev_Blog" 
+			sortOrder="20" 
+			resource="Magento_Backend::content" 
+			parent="Freddev::top_level"/>
+		<add id="Freddev_Blog::freddev_blog_post_entity" 
+			title="Posts" 
+			module="Freddev_Blog" 
+			sortOrder="10" 
+			resource="Magento_Backend::content" 
+			parent="Freddev::blog_group" 
+			action="freddev_blog/blogpost/index"/>
+	</menu>
+</config>

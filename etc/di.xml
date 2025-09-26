@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Freddev\Blog\Api\BlogPostRepositoryInterface" type="Freddev\Blog\Model\BlogPostRepository"/>
+	<preference for="Freddev\Blog\Api\Data\BlogPostInterface" type="Freddev\Blog\Model\Data\BlogPost"/>
+	<preference for="Freddev\Blog\Api\Data\BlogPostSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="Freddev\Blog\Model\ResourceModel\BlogPost\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">freddev_blog_post_entity</argument>
+			<argument name="resourceModel" xsi:type="string">Freddev\Blog\Model\ResourceModel\BlogPost\Collection</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="freddev_blog_post_entity_listing_data_source" xsi:type="string">Freddev\Blog\Model\ResourceModel\BlogPost\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+</config>

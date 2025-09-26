@@ -1,0 +1,22 @@
+{
+    "name": "freddev/module-blog",
+    "description": "Magento 2 Blog module",
+    "type": "magento2-module",
+    "license": "GPL-3.0",
+    "authors": [
+        {
+            "name": "Freddy Ahumada",
+            "email": "fmahumada@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Freddev\\Blog\\": ""
+        }
+    }
+}
