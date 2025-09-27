@@ -15,6 +15,10 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 class DefaultBlogPostEntity implements DataPatchInterface
 {
 
+    /**
+     * @var BlogPostSetup
+     */
+    private $blogPostSetupFactory;
 
     /**
      * Constructor

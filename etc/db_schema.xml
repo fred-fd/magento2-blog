@@ -117,4 +117,21 @@
 		</constraint>
 		<column xsi:type="varchar" name="title" nullable="true"/>
 	</table>
+	<table name="freddev_blog_comments" resource="default" engine="innodb" comment="freddev_blog_comments Table">
+		<column xsi:type="int" name="comments_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+		<constraint xsi:type="primary" referenceId="PRIMARY">
+			<column name="comments_id"/>
+		</constraint>
+		<column name="author" nullable="true" xsi:type="text" comment="author"/>
+		<column name="content" nullable="true" xsi:type="text" comment="content"/>
+		<column name="approved" nullable="true" xsi:type="boolean" comment="approved"/>
+		<column name="created_at" nullable="true" xsi:type="datetime" comment="created_at" default="CURRENT_TIMESTAMP"/>
+		<index referenceId="FREDDEV_BLOG_COMMENTS_CREATED_AT" indexType="btree">
+			<column name="created_at"/>
+		</index>
+		<column name="updated_at" nullable="true" xsi:type="datetime" comment="updated_at" default="CURRENT_TIMESTAMP" on_update="true"/>
+		<index referenceId="FREDDEV_BLOG_COMMENTS_UPDATED_AT" indexType="btree">
+			<column name="updated_at"/>
+		</index>
+	</table>
 </schema>

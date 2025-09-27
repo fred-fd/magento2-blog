@@ -9,6 +9,12 @@
 					<resource id="Freddev_Blog::blog_post_update" title="Update blog_post" sortOrder="30"/>
 					<resource id="Freddev_Blog::blog_post_view" title="View blog_post" sortOrder="40"/>
 				</resource>
+				<resource id="Freddev_Blog::comments" title="comments" sortOrder="10">
+					<resource id="Freddev_Blog::comments_save" title="Save comments" sortOrder="10"/>
+					<resource id="Freddev_Blog::comments_delete" title="Delete comments" sortOrder="20"/>
+					<resource id="Freddev_Blog::comments_update" title="Update comments" sortOrder="30"/>
+					<resource id="Freddev_Blog::comments_view" title="View comments" sortOrder="40"/>
+				</resource>
 				<resource id="Magento_Backend::stores">
 					<resource id="Magento_Backend::stores_settings">
 						<resource id="Magento_Config::config">

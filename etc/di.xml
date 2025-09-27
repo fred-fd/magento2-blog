@@ -13,7 +13,17 @@
 		<arguments>
 			<argument name="collections" xsi:type="array">
 				<item name="freddev_blog_post_entity_listing_data_source" xsi:type="string">Freddev\Blog\Model\ResourceModel\BlogPost\Grid\Collection</item>
+				<item name="freddev_blog_comments_listing_data_source" xsi:type="string">Freddev\Blog\Model\ResourceModel\Comments\Grid\Collection</item>
 			</argument>
 		</arguments>
 	</type>
+	<preference for="Freddev\Blog\Api\CommentsRepositoryInterface" type="Freddev\Blog\Model\CommentsRepository"/>
+	<preference for="Freddev\Blog\Api\Data\CommentsInterface" type="Freddev\Blog\Model\Comments"/>
+	<preference for="Freddev\Blog\Api\Data\CommentsSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="Freddev\Blog\Model\ResourceModel\Comments\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">freddev_blog_comments</argument>
+			<argument name="resourceModel" xsi:type="string">Freddev\Blog\Model\ResourceModel\Comments\Collection</argument>
+		</arguments>
+	</virtualType>
 </config>

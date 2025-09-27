@@ -10,6 +10,7 @@ namespace Freddev\Blog\Controller\Adminhtml\Blogpost;
 class Index extends \Magento\Backend\App\Action
 {
 
+    protected $resultPageFactory;
 
     /**
      * Constructor
@@ -32,7 +33,7 @@ class Index extends \Magento\Backend\App\Action
     public function execute(): \Magento\Framework\Controller\ResultInterface
     {
         $resultPage = $this->resultPageFactory->create();
-            $resultPage->getConfig()->getTitle()->prepend(__("Post"));
+            $resultPage->getConfig()->getTitle()->prepend(__("blog_post"));
             return $resultPage;
     }
 }
